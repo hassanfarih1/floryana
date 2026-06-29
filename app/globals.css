@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fonts */
+  --font-headline: var(--font-playfair), serif;
+  --font-body: var(--font-manrope), sans-serif;
+
+  /* Theme Colors */
+  --color-royal-gold: #c5a368;
+  --color-forest-green: #1b3022;
+  --color-deep-rose: #8D4D4D;
+  --color-petal-pink: #FCECEC;
+  --color-cream-bg: #fff8f4;
+  
+  --color-surface: #fff8f4;
+  --color-on-surface: #1f1b18;
+  --color-on-surface-variant: #4d463a;
+  
+  --color-primary: #755a26;
+  --color-primary-container: #c5a368;
+  --color-on-primary-container: #503907;
+  --color-primary-fixed-dim: #e6c183;
+  --color-surface-container: #f5ece6;
+  --color-surface-container-low: #fff8f4;
+  --color-surface-container-lowest: #ffffff;
+  
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error: #ffffff;
+
+  /* Custom Spacing */
+  --spacing-gutter: 24px;
+  --spacing-container-max: 1280px;
+  --spacing-section-gap-lg: 120px;
+  --spacing-section-gap-sm: 64px;
+}
+
+@layer utilities {
+  .arch-clip {
+    border-radius: 999px 999px 0 0;
+  }
+  
+  .circle-clip {
+    border-radius: 50%;
+  }
+  
+  .organic-clip {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+  }
+
+  .animate-float {
+    animation: float 8s ease-in-out infinite;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+}
+
+/* Custom selection styling */
+::selection {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
